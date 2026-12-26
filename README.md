@@ -11,14 +11,14 @@
 <a href="https://www.instagram.com/kel.qu/">Instagram</a>
 </p>
 
-<p>Backend engineer working on distributed systems and agentic AI: Spring Boot and FastAPI services, Kafka-driven microservices, Terraform-managed infrastructure on GCP and AWS, and LLM pipelines for text-to-SQL and multi-agent orchestration.</p>
+<p>Backend engineer working on distributed systems and agentic AI: FastAPI and Spring Boot services, Kafka-driven microservices, Terraform-managed infrastructure on GCP and AWS, and LLM pipelines for text-to-SQL and multi-agent orchestration.</p>
 
 <br/>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KaichenQu/KaichenQu/output/stack-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/KaichenQu/KaichenQu/output/stack-light.svg"/>
-  <img src="https://raw.githubusercontent.com/KaichenQu/KaichenQu/output/stack-light.svg" width="100%" alt="Toolchain. Languages: Java, Python, Go, TypeScript, JavaScript, Bash. Backend: Spring Boot, FastAPI, Django, Express, Node.js, GraphQL. Data: PostgreSQL, MySQL, MongoDB, Redis, Kafka, Elasticsearch. Cloud and infra: GCP, AWS, Docker, Kubernetes, Terraform, CI/CD. Frontend: React, Next.js, Tailwind, Redux, Vite. AI: Anthropic, OpenAI, LangChain."/>
+  <img src="https://raw.githubusercontent.com/KaichenQu/KaichenQu/output/stack-light.svg" width="100%" alt="Toolchain. Languages: Python, TypeScript, JavaScript, Go, Bash, Java. Backend: FastAPI, Node.js, Spring Boot, Django, Express, GraphQL. Data: PostgreSQL, Redis, MySQL, MongoDB, Kafka, Elasticsearch. Cloud and infra: CI/CD, Docker, AWS, GCP, Kubernetes, Terraform. Frontend: React, Tailwind, Vite, Next.js, Redux. AI: OpenAI, Anthropic, LangChain."/>
 </picture>
 
 <br/>

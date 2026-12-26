@@ -213,26 +213,28 @@ def icon_paths(slug: str) -> tuple[list[str], float, float]:
 # value -- legible() adjusts it per theme, so no entry needs a light/dark
 # variant. Icons keep their brand identity on purpose: they are the content,
 # and only the type and rules around them are monochrome.
+# Within a group the order is measured use, most first: language bytes and
+# dependent repositories across the owner's and his team's repos, 2026-12-25.
 STACK = [
     (
         "Languages",
         [
-            ("Java", "openjdk", "#E76F00"),
             ("Python", "python", "#3776AB"),
-            ("Go", "go", "#00ADD8"),
             ("TypeScript", "typescript", "#3178C6"),
             ("JavaScript", "javascript", "#F7DF1E"),
+            ("Go", "go", "#00ADD8"),
             ("Bash", "gnubash", "#4EAA25"),
+            ("Java", "openjdk", "#E76F00"),
         ],
     ),
     (
         "Backend",
         [
-            ("Spring Boot", "springboot", "#6DB33F"),
             ("FastAPI", "fastapi", "#009688"),
+            ("Node.js", "nodedotjs", "#5FA04E"),
+            ("Spring Boot", "springboot", "#6DB33F"),
             ("Django", "django", "#092E20"),
             ("Express", "express", "#000000"),
-            ("Node.js", "nodedotjs", "#5FA04E"),
             ("GraphQL", "graphql", "#E10098"),
         ],
     ),
@@ -240,9 +242,9 @@ STACK = [
         "Data",
         [
             ("PostgreSQL", "postgresql", "#4169E1"),
+            ("Redis", "redis", "#FF4438"),
             ("MySQL", "mysql", "#4479A1"),
             ("MongoDB", "mongodb", "#47A248"),
-            ("Redis", "redis", "#FF4438"),
             ("Kafka", "apachekafka", "#231F20"),
             ("Elasticsearch", "elasticsearch", "#00BFB3"),
         ],
@@ -250,29 +252,29 @@ STACK = [
     (
         "Cloud & infra",
         [
-            ("GCP", "googlecloud", "#4285F4"),
-            ("AWS", "amazonwebservices", "#FF9900"),
+            ("CI/CD", "githubactions", "#2088FF"),
             ("Docker", "docker", "#2496ED"),
+            ("AWS", "amazonwebservices", "#FF9900"),
+            ("GCP", "googlecloud", "#4285F4"),
             ("Kubernetes", "kubernetes", "#326CE5"),
             ("Terraform", "terraform", "#7B42BC"),
-            ("CI/CD", "githubactions", "#2088FF"),
         ],
     ),
     (
         "Frontend",
         [
             ("React", "react", "#61DAFB"),
-            ("Next.js", "nextdotjs", "#000000"),
             ("Tailwind", "tailwindcss", "#06B6D4"),
-            ("Redux", "redux", "#764ABC"),
             ("Vite", "vite", "#646CFF"),
+            ("Next.js", "nextdotjs", "#000000"),
+            ("Redux", "redux", "#764ABC"),
         ],
     ),
     (
         "AI",
         [
-            ("Anthropic", "anthropic", "#D97757"),
             ("OpenAI", "openai", "#000000"),
+            ("Anthropic", "anthropic", "#D97757"),
             ("LangChain", "langchain", "#1C3C3C"),
         ],
     ),
@@ -281,7 +283,9 @@ STACK = [
 
 # ── shared panel chrome ───────────────────────────────────────────────────────
 def text(cls: str, x: float, y: float, s: str, fill: str, more: str = "") -> str:
-    return f'<text class="{cls}" x="{x:g}" y="{y:g}" fill="{fill}"{more}>{esc(s)}</text>'
+    return (
+        f'<text class="{cls}" x="{x:g}" y="{y:g}" fill="{fill}"{more}>{esc(s)}</text>'
+    )
 
 
 def size(px: float) -> str:
@@ -484,7 +488,11 @@ def build_hero(t: Theme) -> None:
         # the date window: proves the panel is fresh, and owns the only green
         f'<rect x="{W - 204}" y="266" width="204" height="44" fill="{t.accent}"/>',
         text(
-            "label", W - 102, 298, f"Drawn {drawn:%-d %b}", t.accent_ink,
+            "label",
+            W - 102,
+            298,
+            f"Drawn {drawn:%-d %b}",
+            t.accent_ink,
             ' text-anchor="middle"',
         ),
         line(top, t.ink, 4),
@@ -497,7 +505,9 @@ def build_hero(t: Theme) -> None:
         o.append(text("text", 208, y + 33, value, t.ink))
 
     label = f"{NAME}. {TAGLINE} " + " ".join(f"{k}: {v}." for k, v in FACTS)
-    write(t, "hero", top + 12 + len(FACTS) * ROW, f"{label} Drawn {drawn:%-d %b %Y}.", o)
+    write(
+        t, "hero", top + 12 + len(FACTS) * ROW, f"{label} Drawn {drawn:%-d %b %Y}.", o
+    )
 
 
 # ── stack ─────────────────────────────────────────────────────────────────────
@@ -550,7 +560,9 @@ def main() -> None:
         total, active = build_contributions(t, cal)
 
     print(f"assets/  {3 * len(themes)} files, {len(themes)} themes")
-    print(f"  toolchain      {sum(len(i) for _, i in STACK)} tools / {len(STACK)} groups")
+    print(
+        f"  toolchain      {sum(len(i) for _, i in STACK)} tools / {len(STACK)} groups"
+    )
     print(f"  calendar       {total} contributions · {active} active days")
 
 
