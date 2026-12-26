@@ -1,5 +1,37 @@
 [
   {
+    "date": "2026-12-25",
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "page",
+    "shape": "Index-First",
+    "macrostructure": "Index-First",
+    "theme": "Editorial",
+    "axes": "light/display-condensed/chromatic-green",
+    "modes": "light+dark, transparent ground",
+    "genre": "editorial",
+    "deal": "3/3, seed software-engineer-personal-profile-23de\u00b78447719b\u00b72026-12-26\u00b7r0",
+    "draw": "325797",
+    "hero": "Banner",
+    "nav": "none (GitHub chrome)",
+    "footer": "contact line",
+    "imagery": "none",
+    "photos": [],
+    "entry": "full-column condensed name",
+    "fingerprint": "type and rules, tools as a three-column index, ink-density calendar, no panel frame, no motion",
+    "sections": [
+      "Name and fact table",
+      "Links and intro",
+      "Index (toolchain)",
+      "Figures over calendar"
+    ],
+    "signature": "one green, meaning only the day the panels were drawn: the date window and that day in the calendar",
+    "waived": [],
+    "finish-review": "subagent, 5 findings, 5 resolved (year dropped from the date window; build date kept)",
+    "brief": "KaichenQu GitHub profile README, redrawn daily by wind.yml; drops the mono, amber and graph-paper instrument look of 2026-07-26",
+    "prompt": "a software engineer personal profile page: who they are, tools, a year of activity as a calendar, how to reach them"
+  },
+  {
     "date": "2026-07-26",
     "macrostructure": "Workbench",
     "theme": "custom",

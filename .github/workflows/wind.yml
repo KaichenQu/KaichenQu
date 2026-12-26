@@ -1,0 +1,46 @@
+name: wind
+
+# Redraws the profile panels every day and publishes them as the `output`
+# branch: one commit, replaced on each run, so main never carries bot commits.
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/**
+      - .github/workflows/wind.yml
+
+permissions:
+  contents: write # push `output`
+  actions: write # re-enable this workflow
+
+concurrency: wind
+
+jobs:
+  wind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Draw
+        run: python3 scripts/build_assets.py
+
+      # assets/ is untracked, so it survives the switch to an empty branch
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan output
+          git --work-tree=assets add --all
+          git commit --quiet --message "chore(assets): panels of $(date -u +%F)"
+          git push --force origin output
+
+      # GitHub disables the schedule of a public repo after 60 days without
+      # activity and does not say whether a push to `output` counts as any.
+      - name: Keep the schedule enabled
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/wind.yml/enable"
